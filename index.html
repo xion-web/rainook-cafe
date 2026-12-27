@@ -3794,6 +3794,44 @@
     }
   }
 
+  // Easy-edit reviews (from cafe-config.js)
+  if (SITE_CFG.reviews) {
+    const revDescEl = document.querySelector('#reviews .sec-desc');
+    if (revDescEl && SITE_CFG.reviews.countText) {
+      revDescEl.textContent = SITE_CFG.reviews.countText;
+    }
+    const revGridEl = document.querySelector('#reviews .review-grid');
+    if (revGridEl && Array.isArray(SITE_CFG.reviews.items) && SITE_CFG.reviews.items.length) {
+      revGridEl.textContent = '';
+      SITE_CFG.reviews.items.forEach((item) => {
+        if (!item || !item.text) return;
+        const card = document.createElement('article');
+        card.className = 'review-card';
+
+        const nStars = Math.max(1, Math.min(5, Number(item.stars) || 5));
+        const starsEl = document.createElement('div');
+        starsEl.className = 'review-stars';
+        starsEl.setAttribute('aria-label', '5점 만점에 ' + nStars + '점');
+        starsEl.textContent = '★'.repeat(nStars) + '☆'.repeat(5 - nStars);
+
+        const textEl = document.createElement('p');
+        textEl.className = 'review-text';
+        const rawText = String(item.text).trim();
+        textEl.textContent = (rawText.startsWith('“') ? rawText : '“' + rawText + '”');
+
+        const metaParts = [item.author, item.date, item.source || '네이버 플레이스'].filter(Boolean);
+        const metaEl = document.createElement('div');
+        metaEl.className = 'review-meta';
+        metaEl.textContent = metaParts.join(' · ');
+
+        card.appendChild(starsEl);
+        card.appendChild(textEl);
+        card.appendChild(metaEl);
+        revGridEl.appendChild(card);
+      });
+    }
+  }
+
   // ── Winter Walking Snowman ──
   const SNOWMAN_KEY = 'rainook_snowman_pref';
   const snowmanActor = document.getElementById('snowmanActor');
