@@ -1,4 +1,5 @@
 // Vercel Serverless Function: RAINOOK (부천 상동) live weather proxy
+// Hardened: GET/HEAD only, same-origin only (no wildcard CORS), strict timeout, no error leaks.
 const LAT = 37.489354;
 const LON = 126.763081;
 
@@ -50,15 +51,28 @@ function mapMode(code) {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.setHeader("Allow", "GET, HEAD");
+    return res.status(405).json({ error: "Method Not Allowed" });
+  }
+
   res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=300");
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+
+  if (req.method === "HEAD") {
+    return res.status(200).end();
+  }
 
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);
-    const resp = await fetch(OPEN_METEO_URL, { signal: controller.signal });
+    const resp = await fetch(OPEN_METEO_URL, {
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
     clearTimeout(timer);
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    if (!resp.ok) throw new Error("upstream_error");
     const data = await resp.json();
     const cur = data.current || {};
     const code = Number(cur.weather_code ?? 3);

@@ -14,6 +14,7 @@
 <meta name="twitter:title" content="RAINOOK 레이누크 · 부천 상동시장 정원 카페">
 <meta name="twitter:description" content="시장 골목 문을 열면 만나는 작은 정원 카페. 메뉴·실시간 날씨·주차 안내.">
 <meta name="twitter:image" content="photos/hero_garden.jpg">
+<script src="cafe-config.js"></script>
 <style>
   /*
    * Bespoke Responsive Editorial Cafe Site — RAINOOK (레이누크)
@@ -3446,14 +3447,35 @@
   applyWeatherUI();
   refreshWeatherFromServer();
 
+  // ── Optional Easy-Edit Config (cafe-config.js) ──
+  const SITE_CFG = window.RAINOOK_CONFIG || {};
+  const noticeBarEl = document.querySelector('.notice-bar');
+  if (SITE_CFG.notice && noticeBarEl) {
+    if (SITE_CFG.notice.show === false) {
+      noticeBarEl.style.display = 'none';
+    } else if (SITE_CFG.notice.text) {
+      const nt = noticeBarEl.querySelector('.notice-text');
+      if (nt) {
+        nt.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = SITE_CFG.notice.label || '공지';
+        nt.appendChild(strong);
+        nt.appendChild(document.createTextNode(SITE_CFG.notice.text));
+      }
+    }
+  }
+
   // ── Winter Walking Snowman ──
   const SNOWMAN_KEY = 'rainook_snowman_pref';
   const snowmanActor = document.getElementById('snowmanActor');
   const snowmanBubble = document.getElementById('snowmanBubble');
   const snowmanToggleBtn = document.getElementById('snowmanToggleBtn');
   const snowmanToggleTag = document.getElementById('snowmanToggleTag');
+  const SM_CFG = SITE_CFG.snowman || {};
 
   function isWinterSeason() {
+    if (SM_CFG.mode === 'on') return true;
+    if (SM_CFG.mode === 'off') return false;
     const m = new Date().getMonth() + 1; // 1~12
     return m === 11 || m === 12 || m === 1 || m === 2;
   }
@@ -3462,7 +3484,7 @@
   try { snowmanPref = sessionStorage.getItem(SNOWMAN_KEY) || ''; } catch (e) {}
   let snowmanEnabled = snowmanPref === 'off' ? false : (snowmanPref === 'on' ? true : isWinterSeason());
 
-  const SNOWMAN_LINES = [
+  const DEFAULT_SNOWMAN_LINES = [
     '따뜻한 라떼 한 잔 어때요?',
     '오늘 부천 좀 쌀쌀하죠?',
     '시장 골목 안 작은 정원 ☕',
@@ -3471,6 +3493,7 @@
     '눈 오는 날엔 레이누크로 ☃️',
     '팥빙수도 겨울 별미예요!'
   ];
+  const SNOWMAN_LINES = Array.isArray(SM_CFG.lines) && SM_CFG.lines.length ? SM_CFG.lines : DEFAULT_SNOWMAN_LINES;
 
   let smX = 160;
   let smDir = 1; // 1 right, -1 left
