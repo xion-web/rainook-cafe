@@ -1265,14 +1265,15 @@
 
   .map-btn {
     flex: 1;
-    min-width: 96px;
+    min-width: 0;
     min-height: 44px;
-    padding: 0 12px;
+    padding: 0 8px;
     border-radius: 10px;
     background: var(--surface);
     color: var(--ink);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
+    white-space: nowrap;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -1291,9 +1292,9 @@
     box-shadow: var(--shadow-sm);
   }
 
-  .svg-map-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-  .svg-map-head h3 { font-family: var(--font-serif); font-size: 16px; margin: 0; color: var(--ink); }
-  .svg-map-head span { font-size: 12px; color: var(--ink-mute); }
+  .svg-map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; margin-bottom: 12px; gap: 4px 10px; }
+  .svg-map-head h3 { font-family: var(--font-serif); font-size: 16px; margin: 0; color: var(--ink); white-space: nowrap; }
+  .svg-map-head span { font-size: 12px; color: var(--ink-mute); white-space: nowrap; }
   .svg-map-card svg { width: 100%; height: auto; display: block; border-radius: 12px; }
 
   .info-list { display: flex; flex-direction: column; gap: 20px; }
@@ -2286,9 +2287,9 @@
         <div class="visit-grid">
           <div class="map-stack">
             <div class="map-wrap">
-              <iframe src="embed/googlemap/37.489354,126.763081,16" title="레이누크 위치 지도" loading="lazy"></iframe>
+              <iframe src="https://maps.google.com/maps?q=%EB%A0%88%EC%9D%B4%EB%88%84%ED%81%AC+%EB%B6%80%EC%B2%9C&amp;ll=37.489354,126.763081&amp;z=17&amp;output=embed&amp;hl=ko" title="레이누크 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
               <div class="map-links">
-                <a class="map-btn" href="https://m.place.naver.com/restaurant/1395804297/home">네이버 플레이스</a>
+                <a class="map-btn" href="https://m.place.naver.com/restaurant/1395804297/home">네이버 지도</a>
                 <a class="map-btn" href="https://place.map.kakao.com/1524896327">카카오맵</a>
                 <a class="map-btn" href="https://maps.google.com/?cid=15127013445964725937&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA">Google 지도</a>
               </div>
@@ -2389,7 +2390,7 @@
       </div>
       <div class="footer-right">
         <p class="footer-meta">경기 부천시 원미구 부일로297번길 21-1 1층<br>0507-1465-5293 · @rainook_cafe</p>
-        <a class="footer-edit" href="prompt:레이누크 페이지의 메뉴나 영업시간을 수정하고 싶어요">정보 수정 요청하기</a>
+        <a class="footer-edit" href="https://www.instagram.com/rainook_cafe">인스타그램 문의하기</a>
       </div>
     </div>
   </footer>
