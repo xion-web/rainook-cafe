@@ -1988,6 +1988,334 @@
     .snowman-actor { display: none !important; }
   }
 </style>
+<style id="hanok-theme">
+  /* =========================================================
+   * MODERN HANOK (모던 한옥) REFINEMENT LAYER
+   * Palette: 한지 #F4EEE2 · 기와 먹색 #1F1B17 · 송록 #2B3D32
+   *          고목 #6E4B32 · 유기 놋쇠 #B38D59 · 주홍 낙관 #9E3E2E
+   * ========================================================= */
+  :root {
+    --bg: #F4EEE2;
+    --bg-warm: #EDE4D5;
+    --surface: #EAE1D1;
+    --surface-strong: #DDD0BC;
+    --card: #FAF6EE;
+    --ink: #1F1B17;
+    --ink-soft: #4F453B;
+    --ink-mute: #6E6155;
+    --moss: #2B3D32;
+    --moss-dark: #1E2C23;
+    --moss-ink: #F7F2E8;
+    --walnut: #6E4B32;
+    --gold: #B38D59;
+    --seal: #9E3E2E;
+    --line: #D2C5B0;
+    --line-soft: rgba(180, 160, 132, 0.42);
+    --shadow-sm: 0 2px 10px rgba(31, 27, 23, 0.05);
+    --shadow-md: 0 10px 28px rgba(31, 27, 23, 0.08);
+    --shadow-lg: 0 20px 48px rgba(31, 27, 23, 0.14);
+    --radius: 6px;
+    --radius-lg: 8px;
+    --font-display: "AppleMyungjo", "Batang", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+    --font-serif: "AppleMyungjo", "Batang", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  }
+
+  /* Subtle warm Hanji paper wash + top brass line */
+  body {
+    background:
+      radial-gradient(ellipse at top left, rgba(179, 141, 89, 0.06), transparent 46%),
+      radial-gradient(ellipse at bottom right, rgba(43, 61, 50, 0.05), transparent 52%),
+      var(--bg);
+  }
+
+  .scroll-progress {
+    height: 3px;
+    background: linear-gradient(90deg, var(--seal), var(--gold), var(--moss));
+  }
+
+  /* Hanok floating nav with crisp bottom timber border */
+  @media (min-width: 1024px) {
+    .pc-nav {
+      background: rgba(244, 238, 226, 0.9);
+      border-bottom: 1px solid rgba(179, 141, 89, 0.38);
+      box-shadow: 0 1px 0 rgba(31, 27, 23, 0.05);
+    }
+  }
+
+  /* Subtle lattice (창살) pattern on hero panel */
+  .hero-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(179, 141, 89, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(179, 141, 89, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.45;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-panel {
+      background: var(--card);
+      border-left: 1px solid var(--line);
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(179, 141, 89, 0.42);
+      pointer-events: none;
+    }
+    .hero-panel > * { position: relative; z-index: 1; }
+  }
+
+  @media (max-width: 1023px) {
+    .hero-panel::before { display: none; }
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-serif);
+    letter-spacing: 0.22em;
+    color: var(--gold);
+  }
+
+  .brand-en {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+  }
+
+  .brand-ko {
+    font-family: var(--font-serif);
+    letter-spacing: 0.34em;
+  }
+
+  /* Traditional cinnabar seal stamp (낙관) next to Korean brand name */
+  .hanok-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-left: 10px;
+    vertical-align: middle;
+    border: 1.5px solid var(--seal);
+    border-radius: 2px;
+    color: var(--seal);
+    background: rgba(158, 62, 46, 0.06);
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    transform: rotate(-3deg);
+  }
+
+  @media (max-width: 1023px) {
+    .hanok-seal {
+      border-color: rgba(247, 242, 232, 0.78);
+      color: #F7F2E8;
+      background: rgba(158, 62, 46, 0.72);
+    }
+  }
+
+  .hero-divider {
+    width: 44px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  /* Giwa charcoal signboard notice bar */
+  .notice-bar {
+    background: var(--ink) !important;
+    color: #F4EEE2 !important;
+    border-top: 1px solid rgba(179, 141, 89, 0.45);
+    border-bottom: 1px solid rgba(179, 141, 89, 0.45);
+  }
+
+  .notice-text strong {
+    background: var(--seal) !important;
+    color: #FAF6EE !important;
+    border-radius: 2px !important;
+    font-family: var(--font-serif);
+    letter-spacing: 0.08em;
+  }
+
+  .notice-arrow {
+    color: var(--gold) !important;
+  }
+
+  /* Sticky jump rail with calm timber line */
+  .jump-bar {
+    background: rgba(244, 238, 226, 0.94);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jump-link.active {
+    background: var(--moss);
+    color: var(--moss-ink);
+    border-radius: 3px;
+  }
+
+  /* Quick strip framed like Hanok daecheong (대청) */
+  .quick-strip {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .quick-k {
+    color: var(--seal);
+    font-family: var(--font-serif);
+    letter-spacing: 0.16em;
+  }
+
+  /* Architectural chapter headers */
+  .sec-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--seal);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+
+  .sec-num::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .sec-title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .hand-note {
+    font-family: var(--font-serif);
+    color: var(--walnut);
+    letter-spacing: 0.04em;
+  }
+
+  @media (min-width: 1024px) {
+    .sec-head {
+      border-bottom: 1px solid rgba(179, 141, 89, 0.45);
+    }
+  }
+
+  /* Crisp timber-framed cards & subtle double hairline feel */
+  .menu-item,
+  .bean-card,
+  .review-card,
+  .board-card,
+  .svg-map-card,
+  .map-wrap,
+  .gallery-item {
+    border-radius: var(--radius) !important;
+    border: 1px solid var(--line) !important;
+    box-shadow: 0 2px 10px rgba(31, 27, 23, 0.04) !important;
+  }
+
+  .gallery-item img,
+  .menu-photo,
+  .menu-photo-empty,
+  .board-card img {
+    border-radius: 4px !important;
+  }
+
+  .bean-card,
+  .review-card {
+    background: var(--card);
+    position: relative;
+  }
+
+  .bean-card::before,
+  .review-card::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 14px;
+    height: 14px;
+    border-top: 1px solid rgba(179, 141, 89, 0.55);
+    border-right: 1px solid rgba(179, 141, 89, 0.55);
+    pointer-events: none;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    letter-spacing: 0.14em;
+  }
+
+  /* Refined rectangular Hanok buttons */
+  .btn,
+  .map-btn,
+  .tab-btn,
+  .footer-edit {
+    border-radius: 3px !important;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-light {
+    background: var(--moss);
+    color: var(--moss-ink);
+    border: 1px solid var(--moss);
+  }
+
+  .btn-light:hover {
+    background: var(--moss-dark);
+  }
+
+  /* Hanok pine-charcoal CTA band with lattice overlay */
+  .cta-band {
+    background: linear-gradient(135deg, #212A24 0%, #1C1A17 100%) !important;
+    border: 1px solid rgba(179, 141, 89, 0.55) !important;
+    border-radius: 6px !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-band::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(179, 141, 89, 0.28);
+    pointer-events: none;
+  }
+
+  .cta-band > * { position: relative; z-index: 1; }
+
+  .cta-band .btn-light {
+    background: var(--bg);
+    color: var(--ink);
+    border-color: var(--bg);
+  }
+
+  .cta-band .btn-ghost {
+    border-color: rgba(244, 238, 226, 0.45);
+    color: #F4EEE2;
+  }
+
+  /* Refined footer */
+  footer {
+    background: #EAE2D3;
+    border-top: 2px solid var(--ink);
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    letter-spacing: 0.18em;
+  }
+</style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -2032,7 +2360,7 @@
     <div class="hero-panel">
       <p class="hero-eyebrow">Bucheon Sangdong Market · Courtyard Cafe</p>
       <h1 class="brand-en">RAINOOK</h1>
-      <p class="brand-ko">레이누크</p>
+      <p class="brand-ko">레이누크<span class="hanok-seal" aria-hidden="true">雨</span></p>
       <span class="hero-divider" aria-hidden="true"></span>
       <p class="hero-sub">시장 골목 안 나무 문을 열면 펼쳐지는 아늑한 주택 개조 카페. 레인라떼와 수제 디저트, 갓 만든 브런치가 함께합니다.</p>
       <div class="hero-actions">
