@@ -430,6 +430,51 @@
   @keyframes scrollCue { 0% { transform: scaleY(0.2); opacity: 0.3; } 50% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0.2); opacity: 0.3; } }
   @media (min-width: 1024px) { .hero-scroll { display: flex; } }
 
+  /* ---- GATE HERO: the photo sign is the protagonist, text sits low ---- */
+  .hero--gate .hero-media img { object-position: 50% 50%; }
+  .hero--gate .hero-veil {
+    background:
+      linear-gradient(180deg, rgba(18, 17, 14, 0) 0%, rgba(18, 17, 14, 0) 42%, rgba(18, 17, 14, 0.22) 52%, rgba(18, 17, 14, 0.55) 70%, rgba(18, 17, 14, 0.88) 100%);
+  }
+  .hero--gate .hero-content { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+  .hero--gate .hero-kicker { margin-bottom: 10px; }
+  .hero--gate .hero-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 8.4vw, 38px);
+    line-height: 1.12;
+    letter-spacing: 0.24em;
+    margin: 0 0 10px;
+    color: #FBFAF6;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  }
+  .hero--gate .hero-tagline { max-width: 30em; margin: 0 0 12px; }
+  .hero--gate .hero-meta { margin: 0 0 14px; }
+  .hero--gate .hero-scroll { right: calc(var(--pad) + 56px); }
+  @media (min-width: 768px) {
+    .hero--gate .hero-media img { object-position: 50% 40%; }
+    .hero--gate .hero-title { font-size: clamp(34px, 4vw, 48px); }
+    .hero--gate .hero-kicker { margin-bottom: 18px; }
+    .hero--gate .hero-title { margin-bottom: 12px; }
+    .hero--gate .hero-tagline { margin-bottom: 22px; }
+    .hero--gate .hero-meta { margin-bottom: 24px; }
+  }
+  @media (min-width: 1024px) {
+    .hero--gate .hero-content { padding-bottom: 84px; }
+    .hero--gate .hero-title { font-size: clamp(38px, 3.3vw, 54px); }
+  }
+  /* Short phones: compact stack so the gate sign and roof stay clear */
+  @media (max-width: 767px) and (max-height: 820px) {
+    .hero--gate .hero-kicker { margin-bottom: 8px; font-size: 10px; }
+    .hero--gate .hero-title { font-size: 30px; margin-bottom: 8px; }
+    .hero--gate .hero-tagline { font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
+    .hero--gate .hero-meta { gap: 6px 14px; margin-bottom: 10px; }
+    .hero--gate .hero-content { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 767px) and (max-height: 741px) {
+    .hero--gate .hero-tagline { display: none; }
+  }
+
   /* =========================================================
    * SECTIONS
    * ========================================================= */
@@ -871,6 +916,19 @@
   }
 
   /* =========================================================
+   * QUICK SCROLL RAIL (TOP / BOTTOM)
+   * ========================================================= */
+  .scroll-rail { position: fixed; right: 14px; bottom: calc(130px + env(safe-area-inset-bottom)); z-index: 47; display: flex; flex-direction: column; gap: 8px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
+  .scroll-rail.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .scroll-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(247, 245, 240, 0.88); color: var(--ink); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); box-shadow: 0 8px 22px rgba(28, 27, 24, 0.12); cursor: pointer; transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.18s ease, background 0.18s ease; -webkit-tap-highlight-color: transparent; }
+  .scroll-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .scroll-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.98); border-color: var(--bronze); }
+  .scroll-btn:active:not(:disabled) { transform: scale(0.94); }
+  .scroll-btn:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+  .scroll-btn.is-dim, .scroll-btn:disabled { opacity: 0; pointer-events: none; }
+  @media (min-width: 1024px) { .scroll-rail { right: 26px; bottom: 26px; } }
+
+  /* =========================================================
    * MODAL / BOTTOM SHEET
    * ========================================================= */
   .overlay { position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-end; justify-content: center; background: rgba(18, 17, 14, 0.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
@@ -890,17 +948,34 @@
   .opt-row.on { border-color: var(--moss); background: rgba(46, 66, 57, 0.06); }
   .opt-row span { font-size: 13.5px; font-weight: 500; }
   .opt-row em { font-style: normal; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+  .detail-qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .detail-qty-label { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--bronze); }
+  .detail-qty-hint { margin: 3px 0 0; font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
   .detail-foot { display: flex; align-items: center; gap: 14px; padding-top: 8px; }
   .detail-price-box { flex: 0 0 auto; min-width: 96px; }
   .detail-price-label { margin: 0; font-size: 10.5px; color: var(--ink-3); }
   .detail-price-val { margin: 0; font-family: var(--mono); font-size: 19px; font-weight: 700; color: var(--ink); }
-  .detail-foot .btn { flex: 1; }
+  .detail-foot .btn { flex: 1; min-width: 0; padding: 0 12px; font-size: 12.5px; letter-spacing: 0.02em; }
+  .qty-stepper { display: inline-flex; align-items: center; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; background: var(--white); overflow: hidden; }
+  .qty-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; min-width: 38px; min-height: 38px; padding: 0; border: none; background: transparent; color: var(--ink); font-family: var(--mono); font-size: 18px; line-height: 1; cursor: pointer; transition: background 0.14s ease, color 0.14s ease; -webkit-tap-highlight-color: transparent; }
+  .qty-btn:hover:not(:disabled) { background: rgba(46, 66, 57, 0.08); }
+  .qty-btn:active:not(:disabled) { background: rgba(46, 66, 57, 0.16); }
+  .qty-btn:focus-visible { outline: 2px solid var(--bronze); outline-offset: -2px; }
+  .qty-btn:disabled { color: rgba(28, 27, 24, 0.26); cursor: default; }
+  .qty-btn.qty-rm { color: var(--bronze); font-size: 15px; }
+  .qty-val { min-width: 30px; padding: 0 2px; text-align: center; font-family: var(--mono); font-size: 14.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-  .pick-list { margin: 0 0 18px; padding: 0; list-style: none; }
-  .pick-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .pick-opts { margin-top: 2px; font-size: 11.5px; color: var(--moss); }
-  .pick-rm { min-width: 48px; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font-size: 12px; color: var(--ink-2); cursor: pointer; }
-  .pick-total { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 18px; font-size: 15.5px; font-weight: 700; }
+  .pick-list { margin: 0 0 14px; padding: 0; list-style: none; }
+  .pick-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .pick-list li.pick-empty { justify-content: center; color: var(--ink-3); }
+  .pick-info { flex: 1 1 auto; min-width: 0; }
+  .pick-info strong { display: block; font-weight: 600; line-height: 1.45; word-break: keep-all; }
+  .pick-opts { margin-top: 2px; font-size: 11.5px; color: var(--moss); word-break: keep-all; }
+  .pick-line { margin-top: 4px; font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
+  .pick-line b { color: var(--ink); font-weight: 700; }
+  .pick-ctrl { flex: 0 0 auto; }
+  .pick-total { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 0 18px; font-size: 15.5px; font-weight: 700; }
+  .pick-count { margin-left: 6px; font-style: normal; font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--bronze); }
   .sheet-actions { display: flex; gap: 10px; }
   .sheet-actions .btn { flex: 1; }
 
@@ -910,6 +985,14 @@
     .overlay.center-wide .sheet.detail-sheet.no-photo { display: block; max-width: 520px; padding: 28px 32px 26px; }
     .overlay.center-wide .detail-photo { height: 100%; min-height: 460px; margin: 0; border-radius: 0; aspect-ratio: auto; }
     .detail-body-pane { display: flex; flex-direction: column; justify-content: space-between; max-height: 84vh; overflow-y: auto; padding: 28px 32px 26px; }
+  }
+  /* Mobile bottom sheet: keep the quantity row and 담기 button inside the first screen */
+  @media (max-width: 899px) {
+    .sheet.detail-sheet { max-height: 92vh; }
+    .sheet.detail-sheet .detail-photo { aspect-ratio: 16 / 10; margin-bottom: 12px; }
+    .sheet.detail-sheet .detail-desc { margin-bottom: 14px; }
+    .sheet.detail-sheet .detail-opts { margin-bottom: 12px; padding-top: 12px; }
+    .sheet.detail-sheet .detail-qty-row { padding-top: 12px; margin-bottom: 12px; }
   }
 
   /* LIGHTBOX */
@@ -1189,16 +1272,15 @@
   </header>
 
   <!-- FULL-BLEED HERO -->
-  <section class="hero" id="top">
+  <section class="hero hero--gate" id="top">
     <div class="hero-media">
-      <img class="hero-img" src="photos/hero_garden.jpg" alt="상동시장 골목 안 레이누크의 작은 정원과 입구" fetchpriority="high">
+      <img class="hero-img" src="photos/hero_gate.jpg" alt="상동시장 골목 안 레이누크의 한옥 기와 대문과 노란 RAINOOK 간판" fetchpriority="high">
     </div>
     <div class="hero-veil" aria-hidden="true"></div>
     <div class="hero-content">
-      <p class="hero-kicker">Bucheon · Sangdong Market</p>
-      <h1 class="hero-title">RAINOOK</h1>
-      <p class="hero-ko">레이누크</p>
-      <p class="hero-tagline">시장 골목 안 나무 문을 열면 펼쳐지는 작은 정원. 레인라떼와 수제 디저트, 갓 만든 브런치가 함께합니다.</p>
+      <p class="hero-kicker">RAINOOK · Sangdong Market</p>
+      <h1 class="hero-title">레이누크</h1>
+      <p class="hero-tagline">시장 골목 안 나무 문을 열면, 작은 정원과 레인라떼·수제 디저트가 기다립니다.</p>
       <div class="hero-meta">
         <span class="status-pill" id="statusPill"><span class="status-dot" id="statusDot"></span><span id="statusText">영업시간 확인 중</span></span>
         <span class="hero-loc">부천 상동시장 2구역 · 중동역 2번 출구 392m</span>
@@ -1784,6 +1866,16 @@
     <span id="trayText">담은 메뉴 0개</span>
   </button>
 
+  <!-- QUICK SCROLL RAIL (TOP / BOTTOM) -->
+  <div class="scroll-rail" id="scrollRail" role="group" aria-label="빠른 스크롤">
+    <button class="scroll-btn" type="button" id="scrollTopBtn" aria-label="맨 위로 이동" title="맨 위로">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+    </button>
+    <button class="scroll-btn" type="button" id="scrollBottomBtn" aria-label="맨 아래로 이동" title="맨 아래로">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+    </button>
+  </div>
+
   <!-- MENU DETAIL MODAL (Mobile bottom sheet / PC horizontal modal) -->
   <div class="overlay center-wide" id="detailOverlay" aria-hidden="true">
     <div class="sheet detail-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-label="메뉴 상세">
@@ -1801,10 +1893,21 @@
             <p class="detail-opts-title">추가 옵션 선택</p>
             <div id="detailOpts"></div>
           </div>
+          <div class="detail-qty-row">
+            <div>
+              <p class="detail-qty-label">수량</p>
+              <p class="detail-qty-hint" id="detailQtyHint">단가 0원</p>
+            </div>
+            <div class="qty-stepper" role="group" aria-label="수량 선택">
+              <button class="qty-btn" type="button" id="detailQtyMinus" aria-label="수량 줄이기" title="수량 줄이기">−</button>
+              <span class="qty-val" id="detailQtyVal" aria-live="polite">1</span>
+              <button class="qty-btn" type="button" id="detailQtyPlus" aria-label="수량 늘리기" title="수량 늘리기">+</button>
+            </div>
+          </div>
         </div>
         <div class="detail-foot">
           <div class="detail-price-box">
-            <p class="detail-price-label">예상 금액</p>
+            <p class="detail-price-label" id="detailPriceLabel">예상 금액</p>
             <p class="detail-price-val" id="detailPrice">0원</p>
           </div>
           <button class="btn btn-solid" type="button" id="detailActionBtn">메뉴 담기</button>
@@ -1822,7 +1925,7 @@
       </div>
       <ul class="pick-list" id="pickList"></ul>
       <div class="pick-total">
-        <span>예상 합계</span>
+        <span>예상 합계<em class="pick-count" id="pickCount">총 0개</em></span>
         <span id="pickTotal" style="font-family:var(--mono);">0원</span>
       </div>
       <p class="note-small" style="margin:-10px 0 16px;">실제 주문은 매장에서 진행되며, 메모용으로 기기에 저장됩니다.</p>
@@ -2035,28 +2138,101 @@
 
   const KEY_PREFIX = 'rainook_pick_';
   const OPT_PREFIX = 'rainook_opt_';
+  const MAX_QTY = 20;
   const formatWon = n => n.toLocaleString('ko-KR') + '원';
 
-  function isPicked(id) {
-    try { return localStorage.getItem(KEY_PREFIX + id) === '1'; } catch { return false; }
+  function clampQty(n) {
+    const v = parseInt(n, 10);
+    if (!Number.isFinite(v)) return 1;
+    return Math.min(MAX_QTY, Math.max(1, v));
   }
 
-  function getSavedOpts(id) {
+  function legacyOpts(id) {
     try {
       const raw = localStorage.getItem(OPT_PREFIX + id);
-      return raw ? JSON.parse(raw) : [];
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(k => typeof k === 'string') : [];
     } catch { return []; }
   }
 
-  function itemTotal(id) {
+  // rainook_pick_{id} = JSON {"qty":N,"opt":["key",...]}
+  // Backward compatible: legacy '1' / 'true' / numeric strings read as qty (min 1) with rainook_opt_{id} options.
+  function readPick(id) {
+    let raw = null;
+    try { raw = localStorage.getItem(KEY_PREFIX + id); } catch {}
+    if (raw === null || raw === undefined) return null;
+    const s = String(raw).trim();
+    if (s === '' || s === '0' || s === 'false') return null;
+    let qty = 1;
+    let opt = null;
+    if (s === 'true') {
+      qty = 1;
+    } else if (/^\d+$/.test(s)) {
+      qty = clampQty(s);
+    } else {
+      try {
+        const obj = JSON.parse(s);
+        if (obj && typeof obj === 'object') {
+          qty = clampQty(obj.qty);
+          if (Array.isArray(obj.opt)) opt = obj.opt.filter(k => typeof k === 'string');
+        } else if (obj !== null) {
+          qty = clampQty(obj);
+        }
+      } catch { qty = 1; }
+    }
+    if (opt === null) opt = legacyOpts(id);
+    const it = ALL_ITEMS[id];
+    opt = it && it.opts ? opt.filter(k => it.opts.some(o => o.key === k)) : [];
+    return { qty, opt };
+  }
+
+  function writePick(id, qty, opts) {
+    try {
+      localStorage.setItem(KEY_PREFIX + id, JSON.stringify({ qty: clampQty(qty), opt: Array.isArray(opts) ? opts : [] }));
+      localStorage.removeItem(OPT_PREFIX + id);
+    } catch {}
+  }
+
+  function clearPick(id) {
+    try {
+      localStorage.removeItem(KEY_PREFIX + id);
+      localStorage.removeItem(OPT_PREFIX + id);
+    } catch {}
+  }
+
+  function isPicked(id) { return !!readPick(id); }
+
+  function getSavedOpts(id) {
+    const p = readPick(id);
+    return p ? p.opt : [];
+  }
+
+  function getQty(id) {
+    const p = readPick(id);
+    return p ? p.qty : 0;
+  }
+
+  function unitPrice(id, opts) {
     const it = ALL_ITEMS[id];
     if (!it) return 0;
-    const saved = getSavedOpts(id);
+    const saved = opts || getSavedOpts(id);
     const extra = (it.opts || []).filter(o => saved.includes(o.key)).reduce((s, o) => s + o.price, 0);
     return it.price + extra;
   }
 
-  function getPickedIds() { return Object.keys(ALL_ITEMS).filter(isPicked); }
+  function getPickedIds() { return Object.keys(ALL_ITEMS).filter(id => !!readPick(id)); }
+
+  function traySummary() {
+    const ids = getPickedIds();
+    let count = 0, total = 0;
+    ids.forEach(id => {
+      const p = readPick(id);
+      if (!p) return;
+      count += p.qty;
+      total += unitPrice(id, p.opt) * p.qty;
+    });
+    return { ids, count, total };
+  }
 
   let currentCat = 'all';
   let searchQuery = '';
@@ -2066,7 +2242,8 @@
     if (!el) return;
     const sigs = Object.values(ALL_ITEMS).filter(it => it.sig);
     el.innerHTML = sigs.map(it => {
-      const p = isPicked(it.id);
+      const qty = getQty(it.id);
+      const p = qty > 0;
       return `
         <button class="sig-card ${p ? 'picked' : ''}" type="button" data-open="${it.id}">
           <div class="sig-thumb"><img src="${it.photo}" alt="${it.name}" loading="lazy"></div>
@@ -2077,7 +2254,7 @@
             </div>
             <div class="sig-foot">
               <span class="sig-price">${formatWon(it.price)}</span>
-              <span class="pick-indicator">${p ? '✓ 담김' : '상세 보기 ›'}</span>
+              <span class="pick-indicator">${p ? `✓ 담김${qty > 1 ? ' ×' + qty : ''}` : '상세 보기 ›'}</span>
             </div>
           </div>
         </button>
@@ -2109,7 +2286,8 @@
         </div>
         <div class="menu-grid">
           ${g.items.map(it => {
-            const p = isPicked(it.id);
+            const qty = getQty(it.id);
+            const p = qty > 0;
             return `
               <button class="menu-row ${p ? 'picked' : ''}" type="button" data-open="${it.id}">
                 ${it.photo ? `<div class="menu-thumb"><img src="${it.photo}" alt="${it.name}" loading="lazy"></div>` : ''}
@@ -2118,11 +2296,11 @@
                     <span class="menu-name">${it.name}</span>
                     ${it.rec ? '<span class="tag-rec">대표</span>' : ''}
                     ${it.temp ? `<span class="tag-temp">${it.temp}</span>` : ''}
-                    ${p ? '<span class="tag-picked">담김</span>' : ''}
+                    ${p ? `<span class="tag-picked">담김${qty > 1 ? ' ×' + qty : ''}</span>` : ''}
                   </div>
                   <p class="menu-desc">${it.desc}</p>
                 </div>
-                <span class="menu-price">${formatWon(p ? itemTotal(it.id) : it.price)}</span>
+                <span class="menu-price">${formatWon(p ? unitPrice(it.id) : it.price)}</span>
               </button>
             `;
           }).join('')}
@@ -2135,12 +2313,15 @@
   // DETAIL MODAL
   let activeDetailId = null;
   let draftOpts = [];
+  let draftQty = 1;
 
   function openDetail(id) {
     const it = ALL_ITEMS[id];
     if (!it) return;
     activeDetailId = id;
-    draftOpts = isPicked(id) ? [...getSavedOpts(id)] : [];
+    const saved = readPick(id);
+    draftOpts = saved ? [...saved.opt] : [];
+    draftQty = saved ? saved.qty : 1;
 
     document.getElementById('detailCatTitle').textContent = it.groupTitle.split(' (')[0];
     const pw = document.getElementById('detailPhotoWrap');
@@ -2168,12 +2349,14 @@
       renderDetailOpts(it);
     } else {
       optsWrap.style.display = 'none';
+      document.getElementById('detailOpts').innerHTML = '';
     }
 
     updateDetailFooter(it);
     const ov = document.getElementById('detailOverlay');
     ov.classList.add('open');
     ov.setAttribute('aria-hidden', 'false');
+    updateScrollRail();
   }
 
   function renderDetailOpts(it) {
@@ -2201,90 +2384,143 @@
   }
 
   function updateDetailFooter(it) {
-    const extra = (it.opts || []).filter(o => draftOpts.includes(o.key)).reduce((s, o) => s + o.price, 0);
-    document.getElementById('detailPrice').textContent = formatWon(it.price + extra);
-    document.getElementById('detailActionBtn').textContent = isPicked(it.id) ? '담은 내용 저장' : '메뉴 담기';
+    const unit = unitPrice(it.id, draftOpts);
+    const total = unit * draftQty;
+    const qtyVal = document.getElementById('detailQtyVal');
+    const minus = document.getElementById('detailQtyMinus');
+    const plus = document.getElementById('detailQtyPlus');
+    if (qtyVal) qtyVal.textContent = String(draftQty);
+    if (minus) minus.disabled = draftQty <= 1;
+    if (plus) plus.disabled = draftQty >= MAX_QTY;
+    const hint = document.getElementById('detailQtyHint');
+    if (hint) hint.textContent = '단가 ' + formatWon(unit);
+    const label = document.getElementById('detailPriceLabel');
+    if (label) label.textContent = `예상 금액 · 총 ${draftQty}개`;
+    document.getElementById('detailPrice').textContent = formatWon(total);
+    const picked = isPicked(it.id);
+    document.getElementById('detailActionBtn').textContent = `${picked ? draftQty + '개로 저장' : draftQty + '개 담기'} · ${formatWon(total)}`;
   }
 
   function closeDetail() {
     const ov = document.getElementById('detailOverlay');
     ov.classList.remove('open');
     ov.setAttribute('aria-hidden', 'true');
+    updateScrollRail();
   }
 
   document.getElementById('closeDetail').addEventListener('click', closeDetail);
   document.getElementById('detailOverlay').addEventListener('click', e => { if (e.target.id === 'detailOverlay') closeDetail(); });
+  document.getElementById('detailQtyMinus').addEventListener('click', () => {
+    if (!activeDetailId || draftQty <= 1) return;
+    draftQty -= 1;
+    updateDetailFooter(ALL_ITEMS[activeDetailId]);
+  });
+  document.getElementById('detailQtyPlus').addEventListener('click', () => {
+    if (!activeDetailId || draftQty >= MAX_QTY) return;
+    draftQty += 1;
+    updateDetailFooter(ALL_ITEMS[activeDetailId]);
+  });
   document.getElementById('detailActionBtn').addEventListener('click', () => {
     if (!activeDetailId) return;
-    try {
-      localStorage.setItem(KEY_PREFIX + activeDetailId, '1');
-      if (draftOpts.length) localStorage.setItem(OPT_PREFIX + activeDetailId, JSON.stringify(draftOpts));
-      else localStorage.removeItem(OPT_PREFIX + activeDetailId);
-    } catch {}
-    renderSignatures();
-    renderMenu(currentCat);
-    updateTrayButton();
+    const id = activeDetailId;
+    const qty = draftQty;
+    const wasPicked = isPicked(id);
+    writePick(id, qty, draftOpts);
+    refreshPickUI();
     closeDetail();
-    showToast(ALL_ITEMS[activeDetailId].name + ' 담았어요');
+    showToast(`${ALL_ITEMS[id].name} ${qty}개${wasPicked ? '로 저장했어요' : ' 담았어요'}`);
   });
 
   // TRAY
+  function refreshPickUI() {
+    renderSignatures();
+    renderMenu(currentCat);
+    updateTrayButton();
+    renderTrayList();
+  }
+
   function updateTrayButton() {
-    const ids = getPickedIds();
-    const total = ids.reduce((s, id) => s + itemTotal(id), 0);
+    const { ids, count, total } = traySummary();
     const btn = document.getElementById('trayBtn');
-    document.getElementById('trayText').textContent = `담은 메뉴 ${ids.length}개 · ${formatWon(total)}`;
+    document.getElementById('trayText').textContent = `담은 메뉴 ${count}개 · ${formatWon(total)}`;
     btn.classList.toggle('show', ids.length > 0);
   }
 
-  function openTray() {
-    const ids = getPickedIds();
+  function changePickQty(id, delta) {
+    const cur = readPick(id);
+    if (!cur) return;
+    const next = cur.qty + delta;
+    if (next < 1) {
+      clearPick(id);
+      showToast(`${ALL_ITEMS[id].name} 뺐어요`);
+    } else if (next <= MAX_QTY) {
+      writePick(id, next, cur.opt);
+    } else {
+      return;
+    }
+    refreshPickUI();
+  }
+
+  function renderTrayList() {
     const list = document.getElementById('pickList');
     const totalEl = document.getElementById('pickTotal');
+    const countEl = document.getElementById('pickCount');
+    if (!list || !totalEl) return;
+    const { ids, count, total } = traySummary();
     if (ids.length === 0) {
-      list.innerHTML = '<li style="color:var(--ink-3);justify-content:center;">담아 둔 메뉴가 없어요</li>';
+      list.innerHTML = '<li class="pick-empty">담아 둔 메뉴가 없어요</li>';
       totalEl.textContent = '0원';
-    } else {
-      list.innerHTML = ids.map(id => {
-        const it = ALL_ITEMS[id];
-        const saved = getSavedOpts(id);
-        const optLabels = (it.opts || []).filter(o => saved.includes(o.key)).map(o => o.label);
-        return `
-          <li>
-            <div>
-              <strong>${it.name}</strong>
-              ${optLabels.length ? `<div class="pick-opts">${optLabels.join(' · ')}</div>` : ''}
-              <div style="font-size:12.5px;color:var(--ink-3);font-family:var(--mono);">${formatWon(itemTotal(id))}</div>
-            </div>
-            <button class="pick-rm" type="button" data-rm="${id}">빼기</button>
-          </li>
-        `;
-      }).join('');
-      const total = ids.reduce((s, id) => s + itemTotal(id), 0);
-      totalEl.textContent = formatWon(total);
-      list.querySelectorAll('[data-rm]').forEach(b => {
-        b.addEventListener('click', () => {
-          const rid = b.dataset.rm;
-          try {
-            localStorage.removeItem(KEY_PREFIX + rid);
-            localStorage.removeItem(OPT_PREFIX + rid);
-          } catch {}
-          renderSignatures();
-          renderMenu(currentCat);
-          updateTrayButton();
-          openTray();
-        });
-      });
+      if (countEl) countEl.textContent = '총 0개';
+      return;
     }
+    list.innerHTML = ids.map(id => {
+      const it = ALL_ITEMS[id];
+      const p = readPick(id);
+      if (!p) return '';
+      const qty = p.qty;
+      const unit = unitPrice(id, p.opt);
+      const lineTotal = unit * qty;
+      const optLabels = (it.opts || []).filter(o => p.opt.includes(o.key)).map(o => o.label);
+      const priceLine = qty > 1
+        ? `${formatWon(unit)} × ${qty} = <b>${formatWon(lineTotal)}</b>`
+        : `<b>${formatWon(lineTotal)}</b>`;
+      const isOne = qty <= 1;
+      return `
+        <li>
+          <div class="pick-info">
+            <strong>${it.name}</strong>
+            ${optLabels.length ? `<div class="pick-opts">${optLabels.join(' · ')}</div>` : ''}
+            <div class="pick-line">${priceLine}</div>
+          </div>
+          <div class="pick-ctrl">
+            <div class="qty-stepper" role="group" aria-label="${it.name} 수량">
+              <button class="qty-btn${isOne ? ' qty-rm' : ''}" type="button" data-dec="${id}" aria-label="${isOne ? it.name + ' 빼기' : it.name + ' 수량 줄이기'}" title="${isOne ? '빼기' : '수량 줄이기'}">${isOne ? '×' : '−'}</button>
+              <span class="qty-val" aria-live="polite">${qty}</span>
+              <button class="qty-btn" type="button" data-inc="${id}" aria-label="${it.name} 수량 늘리기" title="수량 늘리기"${qty >= MAX_QTY ? ' disabled' : ''}>+</button>
+            </div>
+          </div>
+        </li>
+      `;
+    }).join('');
+    totalEl.textContent = formatWon(total);
+    if (countEl) countEl.textContent = `총 ${count}개`;
+    list.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => changePickQty(b.dataset.dec, -1)));
+    list.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => changePickQty(b.dataset.inc, 1)));
+  }
+
+  function openTray() {
+    renderTrayList();
     const ov = document.getElementById('trayOverlay');
     ov.classList.add('open');
     ov.setAttribute('aria-hidden', 'false');
+    updateScrollRail();
   }
 
   function closeTray() {
     const ov = document.getElementById('trayOverlay');
     ov.classList.remove('open');
     ov.setAttribute('aria-hidden', 'true');
+    updateScrollRail();
   }
 
   document.getElementById('menuSearch').addEventListener('input', e => {
@@ -2305,12 +2541,8 @@
   document.getElementById('doneTray').addEventListener('click', closeTray);
   document.getElementById('trayOverlay').addEventListener('click', e => { if (e.target.id === 'trayOverlay') closeTray(); });
   document.getElementById('clearPicks').addEventListener('click', () => {
-    getPickedIds().forEach(id => {
-      try { localStorage.removeItem(KEY_PREFIX + id); localStorage.removeItem(OPT_PREFIX + id); } catch {}
-    });
-    renderSignatures();
-    renderMenu(currentCat);
-    updateTrayButton();
+    getPickedIds().forEach(id => clearPick(id));
+    refreshPickUI();
     closeTray();
     showToast('담은 메뉴를 비웠어요');
   });
@@ -2326,9 +2558,10 @@
       lbCap.textContent = btn.dataset.lbCap || '';
       lb.classList.add('open');
       lb.setAttribute('aria-hidden', 'false');
+      updateScrollRail();
     });
   });
-  function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
+  function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); updateScrollRail(); }
   document.getElementById('lbClose').addEventListener('click', closeLb);
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
 
@@ -2385,6 +2618,55 @@
   window.addEventListener('resize', syncHeadOffset);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(syncHeadOffset).catch(() => {}); }
 
+  // Quick scroll rail (top / bottom)
+  const scrollRail = document.getElementById('scrollRail');
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const scrollBottomBtn = document.getElementById('scrollBottomBtn');
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function isScrollRailBlocked() {
+    const ids = ['detailOverlay', 'trayOverlay', 'lightbox', 'mobileNav'];
+    for (let i = 0; i < ids.length; i++) {
+      const el = document.getElementById(ids[i]);
+      if (el && el.classList.contains('open')) return true;
+    }
+    return false;
+  }
+  function updateScrollRail() {
+    if (!scrollRail) return;
+    const y = window.scrollY || window.pageYOffset || 0;
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const blocked = isScrollRailBlocked();
+    const atTop = y <= 12;
+    const atBottom = y >= maxY - 12;
+    const nearTop = y <= 100;
+    scrollRail.classList.toggle('show', maxY > 40 && !blocked && !nearTop);
+    if (scrollTopBtn) {
+      scrollTopBtn.disabled = atTop;
+      scrollTopBtn.classList.toggle('is-dim', atTop);
+      scrollTopBtn.setAttribute('aria-hidden', atTop ? 'true' : 'false');
+    }
+    if (scrollBottomBtn) {
+      scrollBottomBtn.disabled = atBottom;
+      scrollBottomBtn.classList.toggle('is-dim', atBottom);
+      scrollBottomBtn.setAttribute('aria-hidden', atBottom ? 'true' : 'false');
+    }
+  }
+  function scrollPageTo(target) {
+    try {
+      window.scrollTo({ top: target, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, target);
+    }
+  }
+  if (scrollTopBtn) scrollTopBtn.addEventListener('click', () => scrollPageTo(0));
+  if (scrollBottomBtn) scrollBottomBtn.addEventListener('click', () => {
+    scrollPageTo(Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+  });
+  window.addEventListener('resize', updateScrollRail, { passive: true });
+  window.addEventListener('load', updateScrollRail);
+
   // Scroll state: sticky nav glass, scroll progress hairline, subtle hero parallax
   const progressBar = document.getElementById('scrollProgress');
   const heroMedia = document.querySelector('.hero-media');
@@ -2405,6 +2687,7 @@
       if (heroMedia && y < 900 && !prefersReduced) {
         heroMedia.style.transform = `translate3d(0, ${(y * 0.08).toFixed(1)}px, 0)`;
       }
+      updateScrollRail();
       ticking = false;
     });
   }
@@ -2449,6 +2732,7 @@
     navMenuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     const lbl = navMenuBtn.querySelector('.nav-menu-label');
     if (lbl) lbl.textContent = open ? '닫기' : '메뉴';
+    updateScrollRail();
   }
   if (navMenuBtn && mobileNav) {
     navMenuBtn.addEventListener('click', e => {
@@ -3054,7 +3338,9 @@
     const isDesk = w >= 1024;
     const actorW = isDesk ? 68 : 60;
     const minX = isDesk ? 186 : 196;
-    const maxX = Math.max(minX + 20, w - actorW - (isDesk ? 26 : 14));
+    // Leave the quick-scroll rail column clear so the snowman never walks under it
+    const railReserve = 56;
+    const maxX = Math.max(minX + 20, w - actorW - (isDesk ? 26 : 14) - railReserve);
     return { minX, maxX, actorW };
   }
 
