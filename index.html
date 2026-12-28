@@ -2276,6 +2276,7 @@
     requestAnimationFrame(() => {
       const y = window.scrollY;
       if (siteHead) siteHead.classList.toggle('scrolled', y > 36);
+      if (y < 80) document.querySelectorAll('.nav-left a.active, .nav-right a.active, .mobile-nav a.active').forEach(a => a.classList.remove('active'));
       if (progressBar) {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
