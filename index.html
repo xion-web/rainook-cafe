@@ -1019,6 +1019,126 @@
     .snowman-actor { display: none !important; }
   }
 </style>
+<style id="hanok-accent">
+  /* ─────────────────────────────────────────────────────────────
+   * [선택 포인트] 한옥·낙관(雨)·놋쇠 미세 포인트 레이어
+   * 빼고 싶을 때는 이 <style id="hanok-accent">…</style> 블록만 삭제하세요.
+   * 기존 에디토리얼 v2 마크업과 디자인은 전혀 건드리지 않습니다.
+   * ───────────────────────────────────────────────────────────── */
+  :root {
+    --seal-red: #A84632;
+    --brass-line: #B5925A;
+  }
+
+  /* 1) 상단 중앙 워드마크 & 푸터 브랜드 옆 작은 주홍 낙관(雨) */
+  .nav-brand {
+    position: relative;
+  }
+  .nav-brand-en {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .nav-brand-en::after {
+    content: "雨";
+    display: inline-grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--seal-red);
+    border: 1px solid rgba(168, 70, 50, 0.72);
+    border-radius: 2px;
+    background: rgba(168, 70, 50, 0.05);
+    transform: translateY(-0.5px);
+  }
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .footer-brand::after {
+    content: "雨";
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    color: #E5C7BC;
+    border: 1px solid rgba(212, 114, 92, 0.7);
+    border-radius: 2px;
+    background: rgba(168, 70, 50, 0.24);
+  }
+
+  /* 2) 섹션 상단 경계선 중앙의 아주 얇은 놋쇠 마름모(◆) */
+  .section--line {
+    position: relative;
+  }
+  .section--line::before {
+    content: "◆";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 12px;
+    font-size: 9px;
+    line-height: 12px;
+    color: var(--brass-line);
+    background: #FFFFFF;
+    letter-spacing: 0;
+    pointer-events: none;
+  }
+
+  /* 3) 히어로 킥커 & 섹션 아이브로우 미세 놋쇠 선 */
+  .hero-kicker::before {
+    background: linear-gradient(90deg, rgba(181, 146, 90, 0.35), #D4B47A) !important;
+  }
+  .eyebrow::before {
+    background: var(--brass-line) !important;
+  }
+
+  /* 4) 하단 CTA 밴드 중앙 상단 작은 낙관 포인트 */
+  .cta-band {
+    position: relative;
+  }
+  .cta-band::before {
+    content: "雨";
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto 14px;
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--seal-red);
+    border: 1px solid rgba(168, 70, 50, 0.65);
+    border-radius: 3px;
+    background: rgba(168, 70, 50, 0.05);
+  }
+
+  @media (max-width: 767px) {
+    .nav-brand-en::after {
+      width: 13px;
+      height: 13px;
+      font-size: 8px;
+    }
+    .section--line::before {
+      font-size: 8px;
+      padding: 0 10px;
+    }
+  }
+</style>
 </head>
 <body>
   <div class="weather-atmosphere" id="weatherAtmosphere" aria-hidden="true"></div>
